@@ -1,613 +1,283 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giỏ hàng lạm phát – GDKT&amp;PL 11</title>
-  <style>
-    :root {
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-light: #eff6ff;
-      --accent: #0f766e;
-      --accent-light: #f0fdfa;
-      --warning: #b45309;
-      --warning-light: #fffbeb;
-      --danger: #b91c1c;
-      --danger-light: #fef2f2;
-      --border: #e5e7eb;
-      --radius: 14px;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giỏ hàng lạm phát – GDKT&PL 11</title>
+<style>
+:root{--ink:#14332a;--g:#0b6b4f;--g2:#e6f3ee;--gold:#f2b705;--card:#fff;--bg:#f4f8f6;--bad:#c93c3c;--ok:#1b9e5a;--line:#cfe0d8}
+@media (prefers-color-scheme:dark){:root{--ink:#e8f3ee;--g:#3cc79a;--g2:#173a2f;--card:#10261f;--bg:#0b1a15;--line:#2b4a3e}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 42px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+h1{margin:.2rem 0;font-size:1.65rem}
+.sub{margin:0 0 12px;opacity:.85}
+.pill{background:var(--g2);border:1px solid var(--line);padding:5px 11px;border-radius:999px;font-size:.82rem;font-weight:700}
 
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
+.tabs{display:flex;gap:6px;margin:10px 0 0}
+.tabs button{flex:1;padding:11px 8px;border:2px solid var(--g);border-bottom:0;border-radius:12px 12px 0 0;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--g);color:#fff}
+.panel{background:var(--card);border:2px solid var(--g);border-radius:0 0 14px 14px;padding:16px}
+.hide{display:none}
+.note{font-size:.82rem;opacity:.78;margin-top:10px}
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-    }
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:10px}
+.ctl label{display:block;font-weight:700;margin-bottom:2px}
+.ctl output{color:var(--g);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--g);height:28px}
+.bar-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px}
+.bar-act button,.btn-sec{padding:6px 11px;border:1px solid var(--g);background:transparent;color:var(--ink);border-radius:20px;font:inherit;font-size:.85rem;cursor:pointer;font-weight:600}
+.bar-act button:hover,.btn-sec:hover{background:var(--g2)}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-weight:800;color:#fff;font-size:.9rem}
+.b1{background:var(--ok)}.b2{background:#d98200}.b3{background:var(--bad)}.b4{background:#6d1b7b}
 
-    header {
-      background: linear-gradient(135deg, #1d4ed8, #0f766e);
-      color: #fff;
-      padding: 28px 28px 24px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.85rem;
-      letter-spacing: -0.02em;
-    }
-    header p {
-      margin: 0;
-      opacity: 0.92;
-      font-size: 1rem;
-    }
+.grid-2{display:grid;grid-template-columns:1.25fr .9fr;gap:14px;align-items:start;margin:10px 0}
+@media (max-width:780px){.grid-2{grid-template-columns:1fr}}
+table.p{width:100%;border-collapse:collapse;margin:6px 0}
+table.p th,table.p td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:.93rem}
+table.p th:first-child,table.p td:first-child{text-align:left}
+table.p th{background:var(--g2)}
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .tab-btn {
-      flex: 1 1 180px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .tab-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-    }
+.chart-box{background:var(--g2);border-radius:12px;padding:12px}
+.chart-title{font-weight:700;font-size:.92rem;margin-bottom:8px}
+.bar-row{margin-bottom:8px}
+.bar-row label{display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:3px}
+.bar-bg{height:14px;background:rgba(0,0,0,.08);border-radius:999px;overflow:hidden}
+.bar-fg{height:100%;background:var(--g);border-radius:999px;transition:width .25s}
+.bar-fg.after{background:var(--gold)}
 
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.kpi div{background:var(--g2);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.3rem}
+.meter{margin:10px 0}
+.track{height:34px;background:var(--g2);border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.fill{height:100%;background:linear-gradient(90deg,#0b6b4f,#3cc79a);transition:width .3s;min-width:2px}
+.track span{position:absolute;left:10px;top:6px;font-weight:800;color:#06251b}
+@media (prefers-color-scheme:dark){.track span{color:#e8f3ee}}
+.say{background:#fff7d6;color:#3b3000;border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:600}
+@media (prefers-color-scheme:dark){.say{background:#3a3200;color:#ffe9a0}}
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
-    }
+.sc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.sc p{margin:0 0 8px;font-weight:600}
+.sc .o{display:flex;flex-wrap:wrap;gap:8px}
+.sc button{padding:8px 12px;border:2px solid var(--g);background:transparent;color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.sc button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.sc button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.sc .f{margin-top:8px;font-size:.92rem;min-height:1.2em}
 
-    .grid-controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-    .control-group label {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-    }
-    .control-group input[type="range"] {
-      width: 100%;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-    .value-pill {
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .quick-picks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-      align-items: center;
-    }
-    .quick-picks span {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-right: 4px;
-    }
-    .chip-btn {
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .chip-btn:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .type-badge {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .badge-low { background: var(--accent-light); color: var(--accent); }
-    .badge-mid { background: var(--warning-light); color: var(--warning); }
-    .badge-high { background: var(--danger-light); color: var(--danger); }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
-    }
-    th, td {
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    th {
-      background: #f9fafb;
-      font-weight: 700;
-      color: #374151;
-    }
-    td.num, th.num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-    tr:last-child td { border-bottom: none; }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .metric-box {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .metric-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .metric-value {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .metric-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .bar-wrap {
-      margin-top: 12px;
-    }
-    .bar-track {
-      width: 100%;
-      height: 24px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #2563eb, #0d9488);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-    .callout {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-left: 4px solid var(--primary);
-      background: var(--primary-light);
-      border-radius: 8px;
-      font-size: 0.93rem;
-    }
-
-    .quiz-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      background: #fcfdff;
-    }
-    .quiz-item p {
-      margin: 0 0 10px;
-      font-weight: 600;
-    }
-    .options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .opt-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: 0.15s;
-    }
-    .opt-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-    .opt-btn.correct {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #166534;
-      font-weight: 700;
-    }
-    .opt-btn.wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #991b1b;
-    }
-    .feedback {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      display: none;
-    }
-    .feedback.show { display: block; }
-
-    .reset-btn {
-      background: var(--text);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    footer {
-      margin-top: 24px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.6;
-    }
-  </style>
+.bar{height:8px;background:var(--g2);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.q{font-weight:700;margin:6px 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;padding:11px 14px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--g)}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{min-height:52px;margin:10px 0;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nav button{padding:10px 18px;border:0;border-radius:10px;background:var(--g);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+.res{text-align:center;padding:12px}.res .big{font-size:2.3rem;font-weight:800}
+.copy-box{margin-top:12px;background:var(--g2);padding:10px 12px;border-radius:10px;font-size:.9rem;text-align:left}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Giỏ hàng lạm phát</h1>
-      <p>Bài 3: Lạm phát – Giáo dục kinh tế và pháp luật 11. Khám phá vì sao cùng một số tiền nhưng mua được ngày càng ít hàng hơn.</p>
-    </header>
-
-    <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('tab1', this)">1. Sức mua của tiền</button>
-      <button class="tab-btn" onclick="openTab('tab2', this)">2. Nhận diện nguyên nhân</button>
-      <button class="tab-btn" onclick="openTab('tab3', this)">3. Thử thách</button>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🛒 Giỏ hàng lạm phát</h1>
+      <p class="sub">Bài 3: Lạm phát – Giáo dục kinh tế và pháp luật 11</p>
     </div>
-
-    <!-- TAB 1 -->
-    <section id="tab1" class="tab-panel active">
-      <div class="card">
-        <h2>Thiết lập kịch bản mô phỏng</h2>
-        <div class="grid-controls">
-          <div class="control-group">
-            <label>Tỉ lệ lạm phát mỗi năm <span class="value-pill" id="inflationVal">5%</span></label>
-            <input type="range" id="inflationRange" min="0" max="60" step="1" value="5" oninput="updateSim()" />
-          </div>
-          <div class="control-group">
-            <label>Sau bao nhiêu năm <span class="value-pill" id="yearsVal">5 năm</span></label>
-            <input type="range" id="yearsRange" min="1" max="15" step="1" value="5" oninput="updateSim()" />
-          </div>
-          <div class="control-group">
-            <label>Thu nhập tăng mỗi năm <span class="value-pill" id="incomeVal">0%</span></label>
-            <input type="range" id="incomeRange" min="0" max="30" step="1" value="0" oninput="updateSim()" />
-          </div>
-        </div>
-
-        <div class="quick-picks">
-          <span>Chọn nhanh:</span>
-          <button class="chip-btn" onclick="setQuick(3)">Lạm phát vừa phải (3%)</button>
-          <button class="chip-btn" onclick="setQuick(15)">Lạm phát cao (15%)</button>
-          <button class="chip-btn" onclick="setQuick(50)">Lạm phát rất cao (50%)</button>
-        </div>
-
-        <div id="inflationTypeBadge" class="type-badge badge-low">
-          Loại hình: Lạm phát vừa phải (dưới 10%/năm)
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Bảng giá giỏ hàng minh họa</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Hàng hóa (giá minh họa)</th>
-              <th class="num">Giá hiện nay</th>
-              <th class="num" id="futureColHeader">Giá sau 5 năm</th>
-            </tr>
-          </thead>
-          <tbody id="goodsTableBody"></tbody>
-        </table>
-      </div>
-
-      <div class="card">
-        <h2>Tác động đến sức mua</h2>
-        <div class="metrics">
-          <div class="metric-box">
-            <div class="metric-label">Giá chung tăng khoảng</div>
-            <div class="metric-value" id="priceIncrease">+28%</div>
-            <div class="metric-sub">so với hiện nay</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-label" id="hundredLabel">100.000 đồng sau 5 năm mua được</div>
-            <div class="metric-value" id="hundredPower">78%</div>
-            <div class="metric-sub">lượng hàng hiện nay</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-label">Sức mua thực tế của thu nhập</div>
-            <div class="metric-value" id="realIncomePower">78%</div>
-            <div class="metric-sub">so với hiện nay</div>
-          </div>
-        </div>
-
-        <div class="bar-wrap">
-          <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:6px; font-weight:600;">
-            <span>Lượng hàng mua được bằng 100.000 đồng (hiện nay = 100%)</span>
-            <span id="barPctText">78%</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="barFill" style="width:78%;"></div>
-          </div>
-        </div>
-
-        <div class="callout" id="insightText">
-          Nếu thu nhập không đổi, mỗi năm số tiền em có mua được ít hàng hơn. Người sống bằng thu nhập cố định chịu thiệt nhiều nhất.
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2 -->
-    <section id="tab2" class="tab-panel">
-      <div class="card">
-        <h2>Nhận diện nguyên nhân gây lạm phát</h2>
-        <p style="margin-top:0; color:var(--muted);">Đọc từng tình huống dưới đây và chọn nhóm nguyên nhân phù hợp nhất.</p>
-        <div id="causeQuizContainer"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3 -->
-    <section id="tab3" class="tab-panel">
-      <div class="card">
-        <h2>Thử thách nhanh</h2>
-        <p style="margin-top:0; color:var(--muted);">Vận dụng kiến thức vừa mô phỏng để trả lời các câu hỏi ngắn.</p>
-        <div id="challengeQuizContainer"></div>
-        <div style="margin-top:12px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-          <button class="reset-btn" onclick="resetQuizzes()">Làm lại toàn bộ câu hỏi</button>
-          <span id="scoreDisplay" style="font-weight:700; color:var(--primary);"></span>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      Lưu ý: giá hàng hóa và tỉ lệ lạm phát trong mô phỏng chỉ mang tính minh họa để học tập, không phải số liệu thống kê chính thức.<br />
-      Giả định đơn giản: mọi mặt hàng cùng tăng giá theo một tỉ lệ.<br />
-      Sản phẩm số minh họa cho tiểu luận học phần Ứng dụng CNTT và truyền thông trong giáo dục.
-    </footer>
+    <span class="pill" id="progPill">Tiến độ: 0/4 tình huống · Quiz chưa làm</span>
   </div>
 
-  <script>
-    const goods = [
-      { name: "Bát phở", price: 45000 },
-      { name: "Ly cà phê", price: 25000 },
-      { name: "1 kg gạo", price: 22000 },
-      { name: "Vé xe buýt", price: 7000 },
-      { name: "Quyển vở", price: 12000 },
-      { name: "Gói dữ liệu 4G/tháng", price: 90000 }
-    ];
+  <div class="tabs" role="tablist">
+    <button class="on" data-t="t1">1 · Sức mua của tiền</button>
+    <button data-t="t2">2 · Nhận diện nguyên nhân</button>
+    <button data-t="t3">3 · Thử thách</button>
+  </div>
 
-    const causeQuestions = [
-      {
-        q: "Tình huống 1: Giá xăng dầu và chi phí vận chuyển tăng mạnh khiến nhiều doanh nghiệp phải tăng giá bán sản phẩm.",
-        options: ["Chi phí đẩy", "Cầu kéo", "Tâm lý kỳ vọng"],
-        answer: 0,
-        explain: "Khi chi phí sản xuất (nguyên liệu, xăng dầu, vận chuyển, lương...) tăng lên, doanh nghiệp đẩy phần chi phí đó vào giá bán → lạm phát do chi phí đẩy."
-      },
-      {
-        q: "Tình huống 2: Dịp cận Tết, người dân đồng loạt mua sắm vượt xa lượng hàng cung ứng sẵn có trên thị trường khiến giá tăng vọt.",
-        options: ["Chi phí đẩy", "Cầu kéo", "Cung tiền giảm"],
-        answer: 1,
-        explain: "Tổng cầu tăng nhanh vượt quá khả năng cung ứng của thị trường làm mặt bằng giá tăng → lạm phát do cầu kéo."
-      },
-      {
-        q: "Tình huống 3: Nhà nước phát hành quá nhiều tiền vào lưu thông trong khi sản lượng hàng hóa không tăng tương ứng.",
-        options: ["Chi phí đẩy", "Lạm phát do tiền tệ", "Giảm phát"],
-        answer: 1,
-        explain: "Lượng tiền lưu thông tăng quá nhanh so với lượng hàng hóa làm đồng tiền mất giá, dẫn đến lạm phát."
-      }
-    ];
+  <div class="panel" id="t1">
+    <div class="ctl">
+      <div><label for="rate">Tỉ lệ lạm phát mỗi năm: <output id="rateO"></output></label><input id="rate" type="range" min="0" max="60" step="1" value="5"></div>
+      <div><label for="yrs">Sau bao nhiêu năm: <output id="yrsO"></output></label><input id="yrs" type="range" min="1" max="10" step="1" value="5"></div>
+      <div><label for="inc">Thu nhập tăng mỗi năm: <output id="incO"></output></label><input id="inc" type="range" min="0" max="60" step="1" value="0"></div>
+    </div>
 
-    const challengeQuestions = [
-      {
-        q: "Câu 1: Nếu lạm phát là 5%/năm và thu nhập của một người không đổi (0%/năm), sau 5 năm sức mua thực tế của người đó sẽ như thế nào?",
-        options: ["Giữ nguyên 100%", "Giảm còn khoảng 78%", "Tăng lên khoảng 128%"],
-        answer: 1,
-        explain: "Ta tính sức mua = 1 / (1 + 0,05)^5 ≈ 0,7835 tức khoảng 78% so với ban đầu."
-      },
-      {
-        q: "Câu 2: Theo phân loại mức độ, mức lạm phát 15%/năm thuộc loại hình nào?",
-        options: ["Lạm phát vừa phải", "Lạm phát phi mã (lạm phát cao)", "Siêu lạm phát"],
-        answer: 1,
-        explain: "Mức tăng giá từ 10%/năm đến dưới 1000%/năm (tùy tài liệu phân mốc 2 chữ số) thường được xếp vào lạm phát phi mã / lạm phát cao."
-      },
-      {
-        q: "Câu 3: Để bảo vệ sức mua trước lạm phát 6%/năm, mức tăng thu nhập tối thiểu mỗi năm nên là bao nhiêu?",
-        options: ["Khoảng 0%", "Khoảng 3%", "Ít nhất 6%"],
-        answer: 2,
-        explain: "Khi tốc độ tăng thu nhập bằng hoặc lớn hơn tốc độ lạm phát thì sức mua thực tế mới được giữ vững hoặc cải thiện."
-      }
-    ];
+    <div class="bar-act">
+      <span>Chọn nhanh:</span>
+      <button type="button" data-r="3">Vừa phải (3%)</button>
+      <button type="button" data-r="15">Cao (15%)</button>
+      <button type="button" data-r="50">Rất cao (50%)</button>
+      <button type="button" id="resetSim">Đặt lại mặc định</button>
+      <button type="button" id="copySummary">Sao chép tóm tắt cho phiếu</button>
+    </div>
 
-    let totalAnswered = new Set();
-    let totalCorrect = new Set();
+    <div>Loại hình: <span class="badge b1" id="type">Lạm phát vừa phải</span></div>
 
-    function formatVND(num) {
-      return Math.round(num).toLocaleString("vi-VN") + " ₫";
-    }
+    <div class="grid-2">
+      <table class="p">
+        <thead><tr><th>Mặt hàng minh họa</th><th>Hiện nay</th><th>Sau <span id="n1"></span> năm</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="chart-box">
+        <div class="chart-title">So sánh giá 3 mặt hàng tiêu biểu (xanh: hiện nay · vàng: dự kiến)</div>
+        <div id="bars"></div>
+      </div>
+    </div>
 
-    function openTab(tabId, btn) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(tabId).classList.add("active");
-      btn.classList.add("active");
-    }
+    <div class="kpi">
+      <div>Giá chung tăng khoảng<b id="k1"></b></div>
+      <div>100.000đ sau <span id="n2"></span> năm mua được<b id="k2"></b></div>
+      <div>Sức mua thực tế của thu nhập<b id="k3"></b></div>
+    </div>
 
-    function setQuick(rate) {
-      document.getElementById("inflationRange").value = rate;
-      updateSim();
-    }
+    <div class="meter">
+      <div style="font-weight:700;margin-bottom:4px">Lượng hàng mua được bằng 100.000 đồng (hiện nay = 100%)</div>
+      <div class="track"><div class="fill" id="fill"></div><span id="fillT"></span></div>
+    </div>
 
-    function updateSim() {
-      const i = parseFloat(document.getElementById("inflationRange").value) / 100;
-      const n = parseInt(document.getElementById("yearsRange").value, 10);
-      const g = parseFloat(document.getElementById("incomeRange").value) / 100;
+    <div class="say" id="say"></div>
+    <p class="note">Lưu ý: giá hàng hóa và tỉ lệ lạm phát chỉ mang tính minh họa học tập, giả định mọi mặt hàng tăng giá cùng tỉ lệ.</p>
+  </div>
 
-      document.getElementById("inflationVal").textContent = Math.round(i * 100) + "%";
-      document.getElementById("yearsVal").textContent = n + " năm";
-      document.getElementById("incomeVal").textContent = Math.round(g * 100) + "%";
-      document.getElementById("futureColHeader").textContent = "Giá sau " + n + " năm";
-      document.getElementById("hundredLabel").textContent = "100.000 đồng sau " + n + " năm mua được";
+  <div class="panel hide" id="t2">
+    <p>Đọc từng tình huống và chọn nguyên nhân phù hợp nhất (kết quả tự lưu trên tab này).</p>
+    <div id="scs"></div>
+  </div>
 
-      const badge = document.getElementById("inflationTypeBadge");
-      if (i * 100 < 10) {
-        badge.className = "type-badge badge-low";
-        badge.textContent = "Loại hình: Lạm phát vừa phải (dưới 10%/năm)";
-      } else if (i * 100 < 30) {
-        badge.className = "type-badge badge-mid";
-        badge.textContent = "Loại hình: Lạm phát cao / phi mã (10% – dưới 30%/năm trong mô phỏng)";
-      } else {
-        badge.className = "type-badge badge-high";
-        badge.textContent = "Loại hình: Lạm phát rất cao (từ 30%/năm trở lên)";
-      }
+  <div class="panel hide" id="t3">
+    <div class="bar"><i id="bar"></i></div>
+    <div id="qbox"></div>
+  </div>
 
-      const factor = Math.pow(1 + i, n);
-      const tbody = document.getElementById("goodsTableBody");
-      tbody.innerHTML = goods.map(item => `
-        <tr>
-          <td>${item.name}</td>
-          <td class="num">${formatVND(item.price)}</td>
-          <td class="num">${formatVND(item.price * factor)}</td>
-        </tr>
-      `).join("");
+  <p class="note">Sản phẩm số minh họa cho tiểu luận học phần Ứng dụng CNTT và truyền thông trong giáo dục.</p>
+</div>
 
-      const incPct = Math.round((factor - 1) * 100);
-      const hundredPct = Math.round((1 / factor) * 100);
-      const realIncomePct = Math.round((Math.pow(1 + g, n) / factor) * 100);
+<script>
+const fmt=n=>Math.round(n).toLocaleString("vi-VN")+" đ";
+const items=[["Bát phở",45000],["Ly cà phê",25000],["1 kg gạo",22000],["Vé xe buýt",7000],["Quyển vở",12000],["Gói dữ liệu 4G/tháng",90000]];
+const $=id=>document.getElementById(id);
+let lastSummary="";
+let scDone=new Set(), quizDone=false, quizScore=0;
 
-      document.getElementById("priceIncrease").textContent = "+" + incPct.toLocaleString("vi-VN") + "%";
-      document.getElementById("hundredPower").textContent = hundredPct + "%";
-      document.getElementById("realIncomePower").textContent = realIncomePct + "%";
-      document.getElementById("barPctText").textContent = hundredPct + "%";
-      document.getElementById("barFill").style.width = Math.min(100, Math.max(0, hundredPct)) + "%";
+function updatePill(){
+  const qText=quizDone?`Quiz: ${quizScore}/6`:"Quiz chưa làm";
+  $("progPill").textContent=`Tiến độ: ${scDone.size}/4 tình huống · ${qText}`;
+}
 
-      const insight = document.getElementById("insightText");
-      if (g < i) {
-        insight.textContent = "Thu nhập tăng chậm hơn lạm phát, nên sức mua thực tế giảm dần theo thời gian. Người sống bằng thu nhập cố định chịu thiệt nhiều nhất.";
-      } else if (Math.abs(g - i) < 0.0001) {
-        insight.textContent = "Thu nhập tăng đúng bằng tỉ lệ lạm phát, nên sức mua thực tế được giữ nguyên (100% so với hiện nay).";
-      } else {
-        insight.textContent = "Thu nhập tăng nhanh hơn lạm phát, nên dù giá cả tăng, sức mua thực tế của bạn vẫn được cải thiện.";
-      }
-    }
+function upd(){
+  const r=+$("rate").value,n=+$("yrs").value,g=+$("inc").value;
+  $("rateO").textContent=r+"%";$("yrsO").textContent=n+" năm";$("incO").textContent=g+"%";
+  $("n1").textContent=n;$("n2").textContent=n;
 
-    function renderQuiz(list, containerId, prefix) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = list.map((item, idx) => `
-        <div class="quiz-item" id="${prefix}-${idx}">
-          <p>${item.q}</p>
-          <div class="options">
-            ${item.options.map((opt, oIdx) => `
-              <button class="opt-btn" onclick="checkAnswer('${prefix}', ${idx}, ${oIdx}, ${item.answer}, this)">${opt}</button>
-            `).join("")}
-          </div>
-          <div class="feedback" id="${prefix}-fb-${idx}">${item.explain}</div>
-        </div>
-      `).join("");
-    }
+  const f=Math.pow(1+r/100,n),gi=Math.pow(1+g/100,n);
+  $("rows").innerHTML=items.map(([a,p])=>`<tr><td>${a}</td><td>${fmt(p)}</td><td><b>${fmt(p*f)}</b></td></tr>`).join("");
 
-    function checkAnswer(prefix, qIdx, chosen, correct, btn) {
-      const box = document.getElementById(`${prefix}-${qIdx}`);
-      const buttons = box.querySelectorAll(".opt-btn");
-      buttons.forEach(b => b.disabled = true);
+  const top=items.slice(0,3);
+  const maxVal=Math.max(...top.map(([,p])=>p*f),1);
+  $("bars").innerHTML=top.map(([a,p])=>{
+    const after=p*f;
+    return `<div class="bar-row">
+      <label><span>${a}</span><span>${fmt(p)} → <b>${fmt(after)}</b></span></label>
+      <div class="bar-bg"><div class="bar-fg" style="width:${(p/maxVal*100).toFixed(1)}%"></div></div>
+      <div class="bar-bg" style="margin-top:3px"><div class="bar-fg after" style="width:${(after/maxVal*100).toFixed(1)}%"></div></div>
+    </div>`;
+  }).join("");
 
-      const key = `${prefix}-${qIdx}`;
-      totalAnswered.add(key);
+  const incPct=Math.round((f-1)*100);
+  const buyPct=100/f;
+  const real=gi/f*100;
 
-      if (chosen === correct) {
-        btn.classList.add("correct");
-        totalCorrect.add(key);
-      } else {
-        btn.classList.add("wrong");
-        buttons[correct].classList.add("correct");
-      }
+  $("k1").textContent="+"+incPct+"%";
+  $("k2").textContent=buyPct.toFixed(0)+"% lượng hàng";
+  $("k3").textContent=real.toFixed(0)+"% so với hiện nay";
+  $("fill").style.width=Math.min(100,Math.max(2,buyPct))+"%";
+  $("fillT").textContent=buyPct.toFixed(0)+"%";
 
-      const fb = document.getElementById(`${prefix}-fb-${qIdx}`);
-      fb.classList.add("show");
-      updateScore();
-    }
+  const t=$("type");
+  if(r<10){t.textContent="Lạm phát vừa phải (<10%/năm)";t.className="badge b1"}
+  else if(r<30){t.textContent="Lạm phát cao – phi mã (10%–29%/năm)";t.className="badge b2"}
+  else if(r<60){t.textContent="Lạm phát rất cao (30%–59%/năm)";t.className="badge b3"}
+  else{t.textContent="Siêu lạm phát";t.className="badge b4"}
 
-    function updateScore() {
-      const total = causeQuestions.length + challengeQuestions.length;
-      document.getElementById("scoreDisplay").textContent =
-        `Điểm hiện tại: ${totalCorrect.size}/${total} câu đúng (đã trả lời ${totalAnswered.size}/${total})`;
-    }
+  let s;
+  if(real>=100)s="Thu nhập tăng nhanh hơn hoặc ngang giá cả, sức mua thực tế được bảo toàn.";
+  else if(g===0)s="Thu nhập giữ nguyên nên sức mua giảm rõ rệt; nhóm thu nhập cố định chịu thiệt nhiều nhất.";
+  else s="Thu nhập có tăng nhưng chậm hơn lạm phát, sức mua thực tế vẫn suy giảm.";
+  $("say").textContent="💡 "+s;
 
-    function resetQuizzes() {
-      totalAnswered.clear();
-      totalCorrect.clear();
-      renderQuiz(causeQuestions, "causeQuizContainer", "cause");
-      renderQuiz(challengeQuestions, "challengeQuizContainer", "chal");
-      updateScore();
-    }
+  lastSummary=`[Giỏ hàng lạm phát] Lạm phát: ${r}%/năm | Thời gian: ${n} năm | Thu nhập: +${g}%/năm | Giá chung: +${incPct}% | Sức mua 100k: ${buyPct.toFixed(0)}% | Sức mua thực tế: ${real.toFixed(0)}%.`;
+}
 
-    updateSim();
-    resetQuizzes();
-  </script>
+["rate","yrs","inc"].forEach(i=>$(i).addEventListener("input",upd));
+document.querySelectorAll(".bar-act button[data-r]").forEach(b=>b.onclick=()=>{$("rate").value=b.dataset.r;upd()});
+$("resetSim").onclick=()=>{$("rate").value=5;$("yrs").value=5;$("inc").value=0;upd()};
+$("copySummary").onclick=async()=>{
+  try{await navigator.clipboard.writeText(lastSummary);$("copySummary").textContent="Đã sao chép!";setTimeout(()=>$("copySummary").textContent="Sao chép tóm tắt cho phiếu",1600)}
+  catch{prompt("Copy nội dung này dán vào phiếu:",lastSummary)}
+};
+upd();
+
+document.querySelector(".tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  ["t1","t2","t3"].forEach(id=>$(id).classList.toggle("hide",id!==b.dataset.t));
+});
+
+const SC=[
+  {t:"Dịp cuối năm, thu nhập và nhu cầu mua sắm của người dân tăng mạnh, trong khi hàng hóa trên thị trường không kịp tăng thêm nên giá nhiều mặt hàng tăng.",a:0,e:"Tổng cầu tăng nhanh hơn tổng cung → lạm phát do cầu kéo."},
+  {t:"Giá xăng dầu và nguyên liệu nhập khẩu tăng khiến chi phí sản xuất của doanh nghiệp tăng, buộc họ nâng giá bán sản phẩm.",a:1,e:"Chi phí sản xuất tăng đẩy giá bán lên → lạm phát do chi phí đẩy."},
+  {t:"Tiền lương tối thiểu và giá điện tăng làm chi phí của nhiều doanh nghiệp tăng, giá hàng hóa vì thế tăng theo.",a:1,e:"Các yếu tố đầu vào tăng → chi phí đẩy."},
+  {t:"Chính sách kích cầu làm chi tiêu của hộ gia đình và đầu tư của doanh nghiệp tăng nhanh, vượt khả năng cung ứng của nền kinh tế.",a:0,e:"Cầu vượt cung → lạm phát do cầu kéo."}
+];
+$("scs").innerHTML=SC.map((s,i)=>`<div class="sc" data-i="${i}"><p>Tình huống ${i+1}: ${s.t}</p><div class="o"><button type="button" data-v="0">Lạm phát do cầu kéo</button><button type="button" data-v="1">Lạm phát do chi phí đẩy</button></div><div class="f"></div></div>`).join("");
+$("scs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const box=b.closest(".sc"),idx=+box.dataset.i,s=SC[idx],f=box.querySelector(".f");
+  box.querySelectorAll("button").forEach(x=>x.classList.remove("ok","no"));
+  if(+b.dataset.v===s.a){b.classList.add("ok");f.textContent="✅ Đúng! "+s.e;scDone.add(idx);updatePill()}
+  else{b.classList.add("no");f.textContent="❌ Chưa đúng, thử lại nhé. Gợi ý: xem nguyên nhân nằm ở phía cầu hay phía chi phí sản xuất."}
+});
+
+const Q=[
+  {q:"Lạm phát là tình trạng nào của nền kinh tế?",o:["Mức giá chung tăng lên liên tục trong một thời gian nhất định","Giá của một mặt hàng tăng trong một ngày","Giá hàng hóa giảm liên tục","Số lượng hàng hóa tăng nhanh"],a:0,e:"Lạm phát gắn với mức giá chung tăng liên tục, không phải giá một mặt hàng tăng nhất thời."},
+  {q:"Chỉ tiêu nào thường được dùng để đo mức giá chung của hàng tiêu dùng?",o:["Chỉ số giá tiêu dùng (CPI)","Tỉ lệ thất nghiệp","Số doanh nghiệp mới","Tổng số dân"],a:0,e:"CPI phản ánh biến động giá của giỏ hàng tiêu dùng."},
+  {q:"Lạm phát do cầu kéo xảy ra khi nào?",o:["Tổng cầu tăng nhanh hơn tổng cung","Chi phí sản xuất tăng","Hàng hóa dư thừa","Thu nhập giảm mạnh"],a:0,e:"Cầu vượt cung đẩy giá chung lên."},
+  {q:"Người nào chịu thiệt nhiều nhất khi lạm phát cao?",o:["Người sống bằng thu nhập cố định và giữ tiền mặt","Người sở hữu hàng hóa tăng giá","Doanh nghiệp bán hàng tồn kho","Người vay tiền lãi suất cố định"],a:0,e:"Thu nhập cố định mua được ít hàng hơn khi giá tăng."},
+  {q:"Biện pháp nào thể hiện vai trò của Nhà nước trong kiềm chế lạm phát?",o:["Điều hành chính sách tiền tệ, tài khóa và bình ổn thị trường","Cấm người dân mua hàng","Tăng giá mọi mặt hàng","Ngừng sản xuất"],a:0,e:"Nhà nước dùng các chính sách vĩ mô và biện pháp bình ổn giá để kiềm chế lạm phát."},
+  {q:"Lạm phát vừa phải thường được hiểu là mức tăng giá hằng năm như thế nào?",o:["Dưới 10%","Từ 100% trở lên","Từ 1000% trở lên","Bằng 0 hoàn toàn"],a:0,e:"Theo cách phân loại thường dùng trong sách giáo khoa, lạm phát vừa phải ở mức một con số."}
+];
+let qi=0,sc=0;const box=$("qbox");
+function rq(){
+  $("bar").style.width=(qi/Q.length*100)+"%";
+  if(qi>=Q.length){
+    quizDone=true;quizScore=sc;updatePill();
+    const m=sc===Q.length?"Xuất sắc!":sc>=4?"Giỏi lắm!":"Em hãy xem lại mô phỏng ở tab 1 rồi thử lại nhé.";
+    const txt=`Kết quả Thử thách Lạm phát: ${sc}/${Q.length} (${m})`;
+    box.innerHTML=`<div class="res"><div class="big">${sc}/${Q.length} ⭐</div><p>${m}</p>
+      <div class="copy-box">${txt}</div>
+      <div class="nav" style="justify-content:center;margin-top:12px">
+        <button type="button" id="copyQ">Sao chép điểm</button>
+        <button type="button" id="ag">Làm lại</button>
+      </div></div>`;
+    $("copyQ").onclick=async()=>{try{await navigator.clipboard.writeText(txt)}catch{}};
+    $("ag").onclick=()=>{qi=0;sc=0;quizDone=false;updatePill();rq()};
+    return;
+  }
+  const q=Q[qi];
+  box.innerHTML=`<div class="q">Câu ${qi+1}/${Q.length}: ${q.q}</div><div class="opts">${q.o.map((t,i)=>`<button type="button" data-i="${i}">${t}</button>`).join("")}</div><div class="fb" aria-live="polite" id="fb"></div><div class="nav"><span>Điểm: ${sc}</span><button type="button" id="nx" disabled>${qi===Q.length-1?"Xem kết quả":"Câu tiếp"}</button></div>`;
+  box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,bs=box.querySelectorAll(".opts button");bs.forEach(x=>x.disabled=true);
+    if(i===q.a){b.classList.add("right");sc++;$("fb").textContent="✅ Chính xác! "+q.e}
+    else{b.classList.add("wrong");bs[q.a].classList.add("right");$("fb").textContent="❌ Chưa đúng. "+q.e}
+    const nx=$("nx");nx.disabled=false;nx.onclick=()=>{qi++;rq()};
+  });
+}
+rq();
+updatePill();
+</script>
 </body>
 </html>
